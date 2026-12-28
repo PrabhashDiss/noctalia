@@ -66,10 +66,6 @@ warnings:
     if [[ -f build-warnings/build.ninja ]]; then meson setup build-warnings "${args[@]}" --reconfigure; else meson setup build-warnings "${args[@]}"; fi
     ninja -C build-warnings
 
-# Regressions for the GitHub workflow scripts. Pure Python, builds nothing.
-test-workflows:
-    python3 -m unittest discover -s .github/workflows/scripts -p 'test_*.py'
-
 install m:
     #!/usr/bin/env bash
     set -euo pipefail
